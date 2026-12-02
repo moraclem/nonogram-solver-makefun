@@ -412,8 +412,8 @@ function solvePuzzle(W, H, rows, cols, workBudget, nodeBudget) {
         if (!ok) return null;
         continue;
       }
-      if (level % 50 === 0) {
-        const pr = probe(g, level === 0 ? 20000 : 800);
+      if (N <= 3000 && level % 100 === 0) {
+        const pr = probe(g, level === 0 ? 3000 : 400);
         mdR.fill(1); mdC.fill(1);
         if (pr === 0) return g;
         if (pr === 2) continue; // contradiction handled by propagate next loop
